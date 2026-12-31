@@ -1,0 +1,16 @@
+services:
+  inkpress:
+    build: .
+    container_name: inkpress
+    ports:
+      - "8787:8787"
+    environment:
+      INKPRESS_DATA: /data
+      INKPRESS_SEED: "1"
+      # 通过 HTTPS 访问时改为 "1"
+      INKPRESS_SECURE_COOKIE: "0"
+      # 位于反向代理之后时改为 "1"
+      INKPRESS_TRUST_PROXY: "0"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

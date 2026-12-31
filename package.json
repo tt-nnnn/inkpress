@@ -1,0 +1,42 @@
+{
+  "name": "inkpress",
+  "version": "1.0.0",
+  "description": "Inkpress · 墨间 —— 开源图文刊物站：图片/文档上传、自动排版、密码登录与权限管理、后台可视化改版。零依赖，一条命令启动。",
+  "type": "module",
+  "license": "MIT",
+  "author": "Inkpress contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/inkpress.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/inkpress/issues"
+  },
+  "homepage": "https://github.com/OWNER/inkpress#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/run-tests.mjs",
+    "test:node": "node --test test/",
+    "cf:migrate": "wrangler d1 execute inkpress --remote --file=worker/schema.sql --yes",
+    "cf:deploy": "wrangler deploy",
+    "cf:release": "npm run cf:migrate && npm run cf:deploy",
+    "deploy": "npm run cf:release"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "keywords": [
+    "cms",
+    "publishing",
+    "gallery",
+    "documents",
+    "self-hosted",
+    "rbac",
+    "zero-dependency"
+  ],
+  "dependencies": {}
+}

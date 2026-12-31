@@ -1,0 +1,10 @@
+{
+  "name": "inkpress-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node scripts/deploy.mjs",
+    "seed": "node scripts/seed-d1.mjs",
+    "test": "node scripts/local-render-test.mjs && node scripts/local-api-test.mjs"
+  }
+}

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 单元测试
+        run: npm test
+
+  boot:
+    name: 启动与健康检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 启动服务并请求公开页面
+        env:
+          INKPRESS_DATA: ${{ runner.temp }}/inkpress-data
+          INKPRESS_SEED: "1"
+          HOST: 127.0.0.1
+          PORT: "8787"
+        run: |
+          set -euo pipefail
+          node server.js > server.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8787/api/health > /dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8787/api/health
+          curl -fsS http://127.0.0.1:8787/ | grep -qi '<!doctype html'
+          curl -fsS http://127.0.0.1:8787/admin | grep -qi '<!doctype html'
+      - name: 失败时输出服务日志
+        if: failure()
+        run: cat server.log

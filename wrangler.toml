@@ -1,0 +1,19 @@
+name = "inkpress"
+main = "worker/src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# GitHub / Workers Builds 部署时由 Wrangler 自动上传 public/ 下的静态资源
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inkpress"
+database_id = "d9f87f8d-0810-4bc7-ae53-0ddb1255eb43"
+
+[[kv_namespaces]]
+binding = "FILES"
+id = "964e6371cede424093e238b51376aa03"

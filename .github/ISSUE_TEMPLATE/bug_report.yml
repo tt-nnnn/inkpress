@@ -1,0 +1,88 @@
+name: 🐞 Bug 报告
+description: 报告可复现的功能异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索已有 Issue，并确认使用的是最新 `main`。
+        如果是**安全问题**，请不要在这里公开细节，请按仓库根目录的 `SECURITY.md` 私下报告。
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 一句话说明发生了什么，以及它为什么不对。
+      placeholder: 例如：上传 12 MB 的 DOCX 后，首页排版区块为空，但内容库里能正常看到。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按顺序写清楚每一步，必要时附上示例文件或最小数据。
+      placeholder: |
+        1. 启动 `npm start`
+        2. 登录后台，上传 ...
+        3. 打开 /admin#/layout，点击「重新生成自动排版」
+        4. 看到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      placeholder: 首页应显示该文档为「本期主文」，并带目录。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: 部署方式
+      options:
+        - Node 直跑（node server.js / npm start）
+        - Docker / docker compose
+        - Cloudflare Worker（worker/）
+        - 其他（请在补充信息中说明）
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      description: 站点版本（后台「系统设置」可见）、`package.json` 版本或提交哈希。
+      placeholder: 例如 v1.0.0 / 7029536
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: 例如 Windows 11、Node 22.12.0、Chrome 131；Worker 请附兼容日期
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与截图
+      description: 终端输出、浏览器控制台报错或截图（可直接拖入）。请先移除密码、Token 与真实用户数据。
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过已有 Issue，未发现重复
+          required: true
+        - label: 我已移除日志中的密码、Token 等敏感信息
+          required: true
